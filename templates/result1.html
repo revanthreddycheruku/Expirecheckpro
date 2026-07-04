@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product List</title>
+  <style>
+    table {
+      font-family: arial, sans-serif;
+      border-collapse: collapse;
+      width: 100%;
+    }
+    
+    td, th {
+      border: 2px solid #dddddd;
+      text-align: left;
+      padding: 2px;
+    }
+    
+    tr:nth-child(even) {
+      background-color: #dddddd;
+    }
+    *{
+      font-size: 20px;
+      font-weight: 400;
+      font-family: 'Lato', sans-serif;
+font-family: 'Oswald', sans-serif;
+    }
+    th {
+      background-color: black;
+      color: white;
+    }
+    p{
+      font-size: 35px;
+      font-weight: 600;
+      font-family: 'Lato', sans-serif;
+font-family: 'Oswald', sans-serif;
+    }
+    </style>
+</head>
+<body>
+  <p>Products</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Product Name</th>
+        <th>Manufacturing Date</th>
+        <th>Expiry Date</th>
+        <th>Validation Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+      <tr>
+        
+        <td>{{ product.product_name }}</td>
+        <td>{{ product.manufacturing_date }}</td>
+        <td>{{ product.expiry_date }}</td>
+        
+          {% if product.is_valid %}
+          <td style="color: green;">
+          Valid
+        </td>
+          {% else %}
+        <td style="color: red;">
+          expired
+          {% endif %}
+        </td>
+       <!-- {% if  product.expiry_date > date.today %}
+        <td >
+          valid
+        </td>
+          {% else %}
+          <td >
+          expired
+        </td>
+          {% endif %}
+        </td>
+        
+      </tr>
+       -->
+      {% endfor %}
+     
+    </tbody>
+  </table>
+</body>
+</html>

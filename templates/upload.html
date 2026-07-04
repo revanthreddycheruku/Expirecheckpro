@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Webcam</title>
+    <style>
+        div {
+            width: 500px;
+            height: 400px;
+            border: 2px solid black;
+            position: relative;
+        }
+        video, canvas {
+            width: 500px;
+            height: 400px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload an Image or Capture with Webcam</h1>
+    <form id="upload-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="image" accept="image/*" capture="user">
+        <br>
+        <button type="submit">Upload</button>
+    </form>
+
+    <div>
+        <video id="vid"></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+    </div>
+    <br />
+    <button id="but">Open Webcam</button>
+    <button id="capture">Capture Image</button>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let but = document.getElementById("but");
+            let capture = document.getElementById("capture");
+            let video = document.getElementById("vid");
+            let canvas = document.getElementById("canvas");
+            let context = canvas.getContext('2d');
+            let mediaDevices = navigator.mediaDevices;
+            video.muted = true;
+
+            but.addEventListener("click", () => {
+                mediaDevices.getUserMedia({ video: true, audio: false })
+                    .then((stream) => {
+                        video.srcObject = stream;
+                        video.addEventListener("loadedmetadata", () => {
+                            video.play();
+                        });
+                    })
+                    .catch(alert);
+            });
+
+            capture.addEventListener("click", () => {
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                let dataURL = canvas.toDataURL('image/png');
+                uploadImage(dataURL);
+            });
+
+            function uploadImage(dataURL) {
+                let formData = new FormData();
+                formData.append('image', dataURLtoFile(dataURL, 'capture.png'));
+
+                fetch('', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    },
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(data => {
+                    document.open();
+                    document.write(data);
+                    document.close();
+                })
+                .catch(console.error);
+            }
+
+            function dataURLtoFile(dataurl, filename) {
+                let arr = dataurl.split(','), mime = arr[0].match(/:(.*?);/)[1],
+                    bstr = atob(arr[1]), n = bstr.length, u8arr = new Uint8Array(n);
+                while(n--){
+                    u8arr[n] = bstr.charCodeAt(n);
+                }
+                return new File([u8arr], filename, {type:mime});
+            }
+        });
+    </script>
+</body>
+</html>

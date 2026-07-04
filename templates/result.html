@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>User Data</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Date 1</th>
+      <th>Date 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for data in user_data %}
+    <tr>
+      <td>{{ data.product }}</td>
+      <td>{{ data.date1 }}</td>
+      <td>{{ data.date2 }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</body>
+</html>

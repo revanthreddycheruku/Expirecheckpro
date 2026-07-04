@@ -1,0 +1,53 @@
+# ==========================================
+# 1. Python Cache & Compiled Files
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ==========================================
+# 2. Environments & Dependencies
+# ==========================================
+# Ignore local virtual environments (adjust to match your folder name)
+.venv/
+venv/
+env/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ==========================================
+# 3. Django Specific Files
+# ==========================================
+# Ignore local database (e.g., default SQLite)
+*.sqlite3
+db.sqlite3
+
+# Ignore user-uploaded media files
+media/
+
+# Ignore gathered static files (if using collectstatic locally)
+staticfiles/
+static_cdn/
+
+# Ignore Django logs
+*.log
+
+# ==========================================
+# 4. Environment Variables & Secrets (CRITICAL)
+# ==========================================
+.env
+.flaskenv
+secret_settings.py
+local_settings.py
+
+# ==========================================
+# 5. OS & IDE Configurations
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

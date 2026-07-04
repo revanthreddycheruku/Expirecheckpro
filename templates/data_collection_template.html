@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Collect User Data</h1>
+<form method="post">
+  {% csrf_token %}  {{ form.as_p }}  <button type="submit">Submit</button>
+</form>
+{% for message in messages %}
+            {{message}}
+            {% endfor %}
+</body>
+</html>

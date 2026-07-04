@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    {% if user.is_authenticated %}
+    <h2>{{user.username}}</h2>
+    <!--<h2><a href="collect_data">input</a></h2>-->
+    <h2><a href='scan/upload_image'>scan</a></h2>
+    <h2><a href='test/input'>input</a></h2>
+    <!--<h2><a href="view_data">result</a></h2>-->
+    <h2><a href="test/result1">result</a></h2>
+    <h2><a href="accounts/logout">logout</a></h2>
+    {% else %}
+    <href="accounts/login"></href>
+    <h2><a href="accounts/register">register</a></h2>
+    <h2><a href="accounts/login">login</a></h2>
+    {% endif %}
+</body>
+</html>

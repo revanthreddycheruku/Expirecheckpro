@@ -1,0 +1,32 @@
+<!-- ocr_app/templates/ocr_app/results.html -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extraction Results</title>
+    <style>
+        *{
+            font-size: 25px;
+            font-weight: 600;
+            font-family: 'Lato', sans-serif;
+  font-family: 'Oswald', sans-serif;
+  background-color: black;
+  color: white;
+          }
+    </style>
+</head>
+<body>
+    <h1>Extracted Dates</h1>
+    {% if dates %}
+        <ul>
+        {% for date in dates %}
+            <li>{{ date }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No dates found in the label.</p>
+    {% endif %}
+</body>
+</html>
